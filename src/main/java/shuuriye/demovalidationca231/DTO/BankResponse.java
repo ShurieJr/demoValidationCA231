@@ -14,13 +14,15 @@ public class BankResponse {
     private String accountNumber;
     private String accountName;
     private String email;
+    private double balance;
 
     //convert entity to dto
     public static BankResponse from(Bank bank) {
         return new BankResponse(
                 bank.getAccountNumber(),
                 bank.getAccountName(),
-                bank.getEmail()
+                bank.getEmail(),
+                bank.getBalance()
         );
     }
 

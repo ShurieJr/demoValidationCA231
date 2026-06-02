@@ -1,5 +1,6 @@
 package shuuriye.demovalidationca231.Controller;
 
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import shuuriye.demovalidationca231.DTO.BankResponse;
 import shuuriye.demovalidationca231.DTO.createRequestDto;
@@ -30,8 +31,8 @@ public class BankController {
     }
 
     @PostMapping
-    public void addBankAccount(@RequestBody createRequestDto bank) {
-        bankService.addBankAccount(bank);
+    public BankResponse addBankAccount(@Valid @RequestBody createRequestDto bank) {
+       return bankService.addBankAccount(bank);
     }
 
     @DeleteMapping("/{accountNumber}")

@@ -11,22 +11,28 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class BankService {
     private Map<String, Bank> bankAccounts =new ConcurrentHashMap<>();
+    private AtomicLong accountNumberGenerator = new AtomicLong(1000);
 
     //operations
-    public void addBankAccount(createRequestDto bankRequest){
+    public BankResponse addBankAccount(createRequestDto bankRequest){
+        String accountNumber = String.valueOf(accountNumberGenerator.getAndIncrement());
         //convert dto to entity
         Bank newBank = new Bank(
-                bankRequest.getAccountNumber(),
+               accountNumber,
                 bankRequest.getAccountName(),
                 bankRequest.getEmail(),
-                bankRequest.getPassword());
+                bankRequest.getPassword(),
+                0,
+                "Active");
 
 
         bankAccounts.put(newBank.getAccountNumber(), newBank);
+        return BankResponse.from(newBank);
     }
 
     public BankResponse getBankAccount(String accountNumber){
@@ -47,7 +53,9 @@ public class BankService {
                     accountNumber,
                     newBank.getAccountName(),
                     newBank.getEmail(),
-                    newBank.getPassword()
+                    newBank.getPassword(),
+                    newBank.getBalance(),
+                    "Active"
             );
 
             bankAccounts.put(accountNumber, updatedBank);
